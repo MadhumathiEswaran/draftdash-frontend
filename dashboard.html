@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DraftDash Dashboard</title>
+    <style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+body{background:linear-gradient(135deg,#EAF4FF,#D7E9FF);min-height:100vh}
+.navbar{background:linear-gradient(135deg,#0B5ED7,#084298);color:#fff;padding:18px 40px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 5px 15px rgba(0,0,0,.15)}
+.nav-left h2{font-size:30px}.nav-center{background:#fff;color:#0B5ED7;padding:10px 25px;border-radius:50px;font-weight:bold;box-shadow:0 5px 12px rgba(0,0,0,.15)}
+.logout-btn{background:#fff;color:#0B5ED7;border:none;padding:12px 25px;border-radius:50px;font-weight:bold;cursor:pointer}.logout-btn:hover{background:#084298;color:#fff}
+.container{width:90%;max-width:1200px;margin:60px auto}
+.welcome-header,.welcome-card{background:#fff;border-radius:20px;padding:45px;text-align:center;box-shadow:0 15px 35px rgba(0,0,0,.12);animation:fadeUp .8s ease;margin-bottom:40px}
+.welcome-header h1{color:#0B5ED7;font-size:42px;margin-bottom:15px}.welcome-header p{font-size:18px;color:#555;line-height:32px}
+.modules-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.module-card{background:#fff;border-radius:16px;padding:30px;box-shadow:0 8px 20px rgba(0,0,0,.08);cursor:pointer;transition:.3s;position:relative}
+.module-card:hover{transform:translateY(-6px)}
+.module-icon{font-size:30px;margin-bottom:15px}.module-info h3{color:#0B5ED7;margin-bottom:10px}.card-arrow{position:absolute;right:25px;bottom:20px}
+footer{margin-top:70px;background:linear-gradient(135deg,#084298,#0B5ED7);color:#fff;text-align:center;padding:18px}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:768px){.navbar{flex-direction:column;gap:15px}.modules-grid{grid-template-columns:1fr}.welcome-header{padding:30px}}
+</style>
+</head>
+<body>
+
+<!-- TOP DRAFT NAVBAR -->
+<div class="navbar">
+    <div class="nav-left">
+        <h2>📊 DraftDash Dashboard</h2>
+    </div>
+    
+    <!-- Center: Displays logged-in User ID dynamically -->
+    <div class="nav-center" id="accountDisplay">Loadung login ID</div>
+    
+    
+    <div class="nav-right">
+        <button class="logout-btn" onclick="handleLogout()">Log Out</button>
+    </div>
+</div>
+
+<div class="container">
+    
+    <div class="welcome-header">
+        <h1>Welcome to DraftDash</h1>
+        <p>Choose a module below to learn about its purpose and features before accessing its management functions.</p>
+    </div>
+
+    <!-- 6 CORE MODULES GRID -->
+    <div class="modules-grid">
+        
+        <!-- MODULE 1: SYSTEM USER -->
+        <div class="module-card" onclick="window.location.href='systemuser-info.html'">
+            <div>
+                <div class="module-icon">👤</div>
+                <div class="module-info">
+                    <h3>System User</h3>
+                    <p>Manage infrastructure user profiles, cryptographic credentials, and global system account authentication rules.</p>
+                </div>
+            </div>
+            <div class="card-arrow">→</div>
+        </div>
+
+        <!-- MODULE 2: WORKSPACE -->
+        <div class="module-card" onclick="window.location.href='workspace-info.html'">
+            <div>
+                <div class="module-icon">💼</div>
+                <div class="module-info">
+                    <h3>Workspace</h3>
+                    <p>Configure directory structural domains, team department boundaries, and allocated storage group directories.</p>
+                </div>
+            </div>
+            <div class="card-arrow">→</div>
+        </div>
+
+        <!-- MODULE 3: DOCUMENT -->
+        <div class="module-card" onclick="window.location.href='document-info.html'">
+            <div>
+                <div class="module-icon">📄</div>
+                <div class="module-info">
+                    <h3>Document</h3>
+                    <p>Oversee central metadata object catalogs, taxonomy indexing tables, and raw data structural assets safely.</p>
+                </div>
+            </div>
+            <div class="card-arrow">→</div>
+        </div>
+
+        <!-- MODULE 4: DOCUMENT VERSION -->
+        <div class="module-card" onclick="window.location.href='documentversion-info.html'">
+            <div>
+                <div class="module-icon">🔄</div>
+                <div class="module-info">
+                    <h3>Document Version</h3>
+                    <p>Track historic record states, cryptographic delta patches, and continuous revision index logging protocols.</p>
+                </div>
+            </div>
+            <div class="card-arrow">→</div>
+        </div>
+
+        <!-- MODULE 5: REVIEW CYCLE -->
+        <div class="module-card" onclick="window.location.href='reviewcycle-info.html'">
+            <div>
+                <div class="module-icon">📅</div>
+                <div class="module-info">
+                    <h3>Review Cycle</h3>
+                    <p>Manage workflow state validation trees, authority signature matrices, and formal sign-off scheduling pipelines.</p>
+                </div>
+            </div>
+            <div class="card-arrow">→</div>
+        </div>
+
+        <!-- MODULE 6: AUDIT LOGGER -->
+        <div class="module-card" onclick="window.location.href='auditlog-info.html'">
+            <div>
+                <div class="module-icon">🛡️</div>
+                <div class="module-info">
+                    <h3>Audit Logger</h3>
+                    <p>Inspect tamper-proof operational transaction journals, telemetry stream records, and absolute change ledgers.</p>
+                </div>
+            </div>
+            <div class="card-arrow">→</div>
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // SECURE BOOTLOADER ROUTINE
+    const TOKEN = localStorage.getItem("jwt_token");
+    
+    // Fetches Login ID or Username from localStorage
+    const LOGIN_ID = localStorage.getItem("login_id") || localStorage.getItem("username") || localStorage.getItem("account_name");
+
+    if (!TOKEN) {
+        // Force authentication redirection if token is missing
+        alert("Session Expired or Unauthorized Access. Redirecting to Login...");
+        window.location.href = "login.html";
+    } else {
+        // Mount logged in ID into center navbar display box
+        const LOGIN_ID = localStorage.getItem("user_email");
+
+        document.getElementById("accountDisplay").innerText ="Logged In ID: " + (LOGIN_ID ? LOGIN_ID : "No User");
+        
+    }
+
+    // LOGOUT OPERATION
+    function handleLogout() {
+        if (confirm("Are you sure you want to terminate your administrative session?")) {
+            localStorage.removeItem("jwt_token");
+            localStorage.removeItem("login_id");
+            localStorage.removeItem("username");
+            localStorage.removeItem("account_name");
+            window.location.href = "login.html";
+        }
+    }
+</script>
+<footer>© 2026 DraftDash | All Rights Reserved</footer>
+</body>
+</html>

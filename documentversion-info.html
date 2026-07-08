@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Document Version | DraftDash</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#EAF4FF,#D7E9FF);
+    min-height:100vh;
+}
+
+.navbar{
+    background:linear-gradient(135deg,#0B5ED7,#084298);
+    color:white;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 40px;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.navbar h2{
+    font-size:28px;
+}
+
+.backBtn{
+    background:white;
+    color:#0B5ED7;
+    text-decoration:none;
+    padding:12px 24px;
+    border-radius:50px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.backBtn:hover{
+    background:#084298;
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:40px auto;
+}
+
+.hero{
+    background:white;
+    border-radius:20px;
+    padding:45px;
+    text-align:center;
+    box-shadow:0 15px 35px rgba(0,0,0,.12);
+}
+
+.hero h1{
+    color:#0B5ED7;
+    font-size:42px;
+    margin-bottom:15px;
+}
+
+.hero p{
+    font-size:18px;
+    color:#555;
+    line-height:30px;
+}
+
+.section{
+    margin-top:35px;
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    box-shadow:0 10px 25px rgba(0,0,0,.10);
+}
+
+.section h2{
+    color:#0B5ED7;
+    margin-bottom:20px;
+}
+
+.features{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:20px;
+}
+
+.card{
+    background:#F8FBFF;
+    padding:25px;
+    border-radius:15px;
+    border-left:5px solid #0B5ED7;
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 10px 20px rgba(0,0,0,.12);
+}
+
+.card h3{
+    color:#0B5ED7;
+    margin-bottom:10px;
+}
+
+.workflow{
+    background:#F7FAFF;
+    border-left:6px solid #0B5ED7;
+    padding:25px;
+    border-radius:12px;
+    font-size:18px;
+    line-height:40px;
+}
+
+.benefits{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:15px;
+}
+
+.benefit{
+    background:#F8FBFF;
+    padding:18px;
+    border-radius:12px;
+    font-weight:600;
+}
+
+.buttonArea{
+    text-align:center;
+    margin-top:45px;
+}
+
+.manageBtn{
+    display:inline-block;
+    text-decoration:none;
+    background:linear-gradient(135deg,#0B5ED7,#084298);
+    color:white;
+    padding:18px 40px;
+    border-radius:50px;
+    font-size:18px;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.manageBtn:hover{
+    transform:translateY(-4px);
+    box-shadow:0 12px 25px rgba(11,94,215,.35);
+}
+
+footer{
+    margin-top:60px;
+    background:linear-gradient(135deg,#084298,#0B5ED7);
+    color:white;
+    text-align:center;
+    padding:18px;
+}
+
+@media(max-width:768px){
+
+.navbar{
+    flex-direction:column;
+    gap:15px;
+}
+
+.hero{
+    padding:30px;
+}
+
+.hero h1{
+    font-size:32px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+<h2>📝 DraftDash - Document Version</h2>
+
+<a href="dashboard.html" class="backBtn">
+← Dashboard
+</a>
+
+</div>
+
+<div class="container">
+
+<div class="hero">
+
+<h1>Document Version Module</h1>
+
+<p>
+
+Track and manage every version of documents within the DraftDash platform.
+This module enables users to maintain version history, monitor changes,
+and restore previous document versions whenever necessary.
+
+</p>
+
+</div>
+
+<div class="section">
+
+<h2>📘 About this Module</h2>
+
+<p style="line-height:32px;font-size:17px;">
+
+The Document Version module ensures that every modification made to a
+document is stored as a separate version. Users can upload new versions,
+view version history, compare document revisions, and restore earlier
+versions when needed. This module improves collaboration, maintains
+document integrity, and provides complete version control.
+
+</p>
+
+</div>
+
+<div class="section">
+
+<h2>✨ Features</h2>
+
+<div class="features">
+
+<div class="card">
+<h3>➕ Create Version</h3>
+<p>Save new versions whenever documents are updated.</p>
+</div>
+
+<div class="card">
+<h3>📋 View Version History</h3>
+<p>Browse all previous versions of a document.</p>
+</div>
+
+<div class="card">
+<h3>✏ Update Version Details</h3>
+<p>Edit version information and metadata.</p>
+</div>
+
+<div class="card">
+<h3>♻ Restore Version</h3>
+<p>Recover and restore an earlier version of a document.</p>
+</div>
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>🔄 Module Workflow</h2>
+
+<div class="workflow">
+
+Dashboard
+
+⬇
+
+Document Version Module
+
+⬇
+
+Create • View • Update • Restore
+
+⬇
+
+Version Control & History Management
+
+</div>
+
+</div>
+
+<div class="section">
+
+<h2>✅ Benefits</h2>
+
+<div class="benefits">
+
+<div class="benefit">✔ Complete Version History</div>
+
+<div class="benefit">✔ Easy Rollback to Previous Versions</div>
+
+<div class="benefit">✔ Improved Collaboration</div>
+
+<div class="benefit">✔ Change Tracking</div>
+
+<div class="benefit">✔ Secure Document Version Control</div>
+
+<div class="benefit">✔ Better Audit & Record Management</div>
+
+</div>
+
+</div>
+
+<div class="buttonArea">
+    <a href="documentversion.html" class="manageBtn">
+        Open Document version Management →
+    </a>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+
+© 2026 DraftDash | Document Version Module
+
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workspace Module</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#EAF4FF,#D7E9FF);
+    min-height:100vh;
+    color:#333;
+}
+
+.navbar{
+    background:linear-gradient(135deg,#0B5ED7,#084298);
+    color:#fff;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.navbar h2{
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:.5px;
+}
+
+.back-btn{
+    background:#fff;
+    color:#0B5ED7;
+    border:none;
+    padding:12px 24px;
+    border-radius:50px;
+    cursor:pointer;
+    font-size:15px;
+    font-weight:600;
+    transition:.3s;
+}
+
+.back-btn:hover{
+    background:#084298;
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:45px auto;
+}
+
+.page-header{
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    margin-bottom:35px;
+    text-align:center;
+    box-shadow:0 12px 30px rgba(0,0,0,.12);
+    animation:fadeUp .6s ease;
+}
+
+.page-header h1{
+    color:#0B5ED7;
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+.page-header p{
+    color:#555;
+    font-size:17px;
+    line-height:28px;
+}
+
+.card{
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:30px;
+    box-shadow:0 12px 30px rgba(0,0,0,.10);
+    animation:fadeUp .6s ease;
+}
+
+.card h3{
+    color:#0B5ED7;
+    margin-bottom:20px;
+    font-size:22px;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:20px;
+}
+
+.input-group{
+    display:flex;
+    flex-direction:column;
+}
+
+label{
+    margin-bottom:8px;
+    font-size:15px;
+    font-weight:600;
+    color:#333;
+}
+
+input,
+select,
+textarea{
+
+    width:100%;
+    padding:14px;
+    border:2px solid #d7e9ff;
+    border-radius:12px;
+    font-size:15px;
+    background:white;
+    transition:.3s;
+
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+
+    outline:none;
+    border-color:#0B5ED7;
+    box-shadow:0 0 8px rgba(11,94,215,.25);
+
+}
+
+.action-btn{
+
+    margin-top:25px;
+    background:linear-gradient(135deg,#0B5ED7,#084298);
+    color:white;
+    border:none;
+    padding:14px 28px;
+    border-radius:50px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+.action-btn:hover{
+
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(11,94,215,.35);
+
+}
+
+#resultBox{
+
+    margin-top:15px;
+    background:#F8FBFF;
+    border-left:6px solid #0B5ED7;
+    border-radius:14px;
+    min-height:220px;
+    padding:20px;
+    overflow:auto;
+    white-space:pre-wrap;
+    font-size:14px;
+    color:#333;
+    line-height:24px;
+
+}
+
+.editBtn{
+
+    background:#198754;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:8px;
+    cursor:pointer;
+
+}
+
+.editBtn:hover{
+
+    background:#157347;
+
+}
+
+.deleteBtn{
+
+    background:#dc3545;
+    color:white;
+    border:none;
+    padding:8px 14px;
+    border-radius:8px;
+    cursor:pointer;
+
+}
+
+.deleteBtn:hover{
+
+    background:#bb2d3b;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+    opacity:0;
+    transform:translateY(25px);
+
+}
+
+to{
+
+    opacity:1;
+    transform:translateY(0);
+
+}
+
+}
+
+@media(max-width:768px){
+
+.navbar{
+
+    flex-direction:column;
+    gap:15px;
+    text-align:center;
+    padding:20px;
+
+}
+
+.navbar h2{
+
+    font-size:22px;
+
+}
+
+.back-btn{
+
+    width:100%;
+
+}
+
+.container{
+
+    width:95%;
+
+}
+
+.page-header{
+
+    padding:25px;
+
+}
+
+.page-header h1{
+
+    font-size:30px;
+
+}
+
+.card{
+
+    padding:22px;
+
+}
+
+.form-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.action-btn{
+
+    width:100%;
+
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h2>📁 Workspace Module</h2>
+
+    <button class="back-btn"
+        onclick="window.location.href='dashboard.html'">
+        Back
+    </button>
+
+</div>
+
+<div class="container">
+
+<div class="page-header">
+
+<h1>Workspace Management</h1>
+
+<p>Create, retrieve, update and delete workspaces.</p>
+
+</div>
+
+<!-- CREATE -->
+
+<div class="card">
+
+<h3>Create Workspace</h3>
+
+<div class="form-grid">
+
+<div class="input-group">
+<label>ID</label>
+<input type="number" id="id">
+</div>
+
+<div class="input-group">
+<label>Name</label>
+<input type="text" id="name">
+</div>
+
+<div class="input-group">
+<label>Description</label>
+<input type="text" id="description">
+</div>
+
+<div class="input-group">
+<label>Capacity Limit</label>
+<input type="number" id="capacitylimit">
+</div>
+
+<div class="input-group">
+<label>Status</label>
+<input type="text" id="status">
+</div>
+
+<div class="input-group">
+<label>Owner</label>
+<input type="text" id="owner">
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" id="password">
+</div>
+
+</div>
+
+<button class="action-btn" onclick="createWorkspace()">
+Create Workspace
+</button>
+
+</div>
+
+<!-- GET ALL -->
+
+<div class="card">
+
+<h3>All Workspaces</h3>
+
+<button class="action-btn" onclick="getAll()">
+Fetch All Workspaces
+</button>
+
+</div>
+
+<!-- GET BY ID -->
+
+<div class="card">
+
+<h3>Get Workspace By ID</h3>
+
+<div class="form-grid">
+
+<div class="input-group">
+<label>Workspace ID</label>
+<input type="number" id="getId">
+</div>
+
+</div>
+
+<button class="action-btn" onclick="getById()">
+Search
+</button>
+
+</div>
+
+<!-- UPDATE -->
+
+<div class="card">
+
+<h3>Update Workspace</h3>
+
+<div class="form-grid">
+
+<div class="input-group">
+<label>ID</label>
+<input type="number" id="update_id">
+</div>
+
+<div class="input-group">
+<label>Name</label>
+<input type="text" id="update_name">
+</div>
+
+<div class="input-group">
+<label>Description</label>
+<input type="text" id="update_description">
+</div>
+
+<div class="input-group">
+<label>Capacity Limit</label>
+<input type="number" id="update_capacitylimit">
+</div>
+
+<div class="input-group">
+<label>Status</label>
+<input type="text" id="update_status">
+</div>
+
+<div class="input-group">
+<label>Owner</label>
+<input type="text" id="update_owner">
+</div>
+
+<div class="input-group">
+<label>Password</label>
+<input type="password" id="update_password">
+</div>
+
+</div>
+
+<button class="action-btn" onclick="updateWorkspace()">
+Update Workspace
+</button>
+
+</div>
+
+<!-- DELETE -->
+
+<div class="card">
+
+<h3>Delete Workspace</h3>
+
+<div class="form-grid">
+
+<div class="input-group">
+<label>Workspace ID</label>
+<input type="number" id="delete_id">
+</div>
+
+</div>
+
+<button class="action-btn" onclick="deleteWorkspace()">
+Delete Workspace
+</button>
+
+</div>
+
+<!-- RESPONSE -->
+
+<div class="card">
+
+<h3>Response</h3>
+
+<div id="resultBox">
+
+Waiting...
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+const BASE_URL="https://draftdash-backend-uk9z.onrender.com/space";
+const TOKEN=localStorage.getItem("jwt_token");
+
+const result=document.getElementById("resultBox");
+
+if(!TOKEN){
+alert("Login Required");
+window.location.href="login.html";
+}
+
+/* CREATE */
+async function createWorkspace(){
+    const data = {
+        id: Number(document.getElementById("id").value),
+        name: document.getElementById("name").value.trim(),
+        description: document.getElementById("description").value.trim(),
+        capacitylimit: Number(document.getElementById("capacitylimit").value),
+        status: document.getElementById("status").value.trim(),
+        owner: document.getElementById("owner").value.trim(),
+        password: document.getElementById("password").value
+    };
+
+    
+    try{
+
+        const res=await fetch(BASE_URL+"/postData",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json",
+                "Authorization":"Bearer "+TOKEN
+            },
+
+            body:JSON.stringify(data)
+
+        });
+        if(!res.ok){
+
+            result.innerText=await res.text();
+
+            return;
+
+        }
+
+        const response=await res.json();
+
+        result.innerText=JSON.stringify(response,null,2);
+
+        alert("User Created Successfully");
+
+        getAll();
+
+    }
+
+    catch(err){
+
+        result.innerText=err;
+
+    }
+
+}
+/* GET ALL */
+async function getAll(){
+
+    try{
+
+        const res=await fetch(BASE_URL+"/get",{
+
+            method:"GET",
+
+            headers:{
+                "Authorization":"Bearer "+TOKEN
+            }
+
+        });
+
+        if(!res.ok){
+
+            result.innerText=await res.text();
+
+            return;
+
+        }
+
+        const data = await res.json();
+        result.innerText = JSON.stringify(data, null, 2);
+
+    }
+
+    catch(err){
+
+        result.innerText=err;
+
+    }
+
+}
+/* GET BY ID */
+async function getById(){
+
+    const id=document.getElementById("getId").value;
+
+    try{
+
+        const res=await fetch(BASE_URL+"/get/"+id,{
+
+            method:"GET",
+
+            headers:{
+                "Authorization":"Bearer "+TOKEN
+            }
+
+        });
+
+        if(!res.ok){
+
+            result.innerText=await res.text();
+
+            return;
+
+        }
+
+        const data=await res.json();
+
+        result.innerText=JSON.stringify(data,null,2);
+
+    }
+
+    catch(err){
+
+        result.innerText=err;
+
+    }
+
+}
+
+
+/* UPDATE */
+async function updateWorkspace(){
+
+    const id=document.getElementById("update_id").value;
+
+    const data={
+
+        id:Number(id),
+
+        name:document.getElementById("update_name").value,
+
+        description:document.getElementById("update_description").value,
+
+        capacitylimit:document.getElementById("update_capacitylimit").value,
+
+        status:document.getElementById("update_status").value,
+
+        owner:document.getElementById("update_owner").value,
+        password:document.getElementById("update_password").value,
+
+    };
+
+    try{
+
+        const res=await fetch(BASE_URL+"/put/"+id,{
+
+            method:"PUT",
+
+            headers:{
+                "Content-Type":"application/json",
+                "Authorization":"Bearer "+TOKEN
+            },
+
+            body:JSON.stringify(data)
+
+        });
+
+        if(!res.ok){
+
+            result.innerText=await res.text();
+
+            return;
+
+        }
+
+        const response=await res.json();
+
+        result.innerText=JSON.stringify(response,null,2);
+
+        alert("User Updated Successfully");
+
+        getAll();
+
+    }
+
+    catch(err){
+
+        result.innerText=err;
+
+    }
+
+}
+
+
+/* DELETE */
+async function deleteWorkspace(){
+
+const id=document.getElementById("delete_id").value;
+
+await fetch(BASE_URL+"/"+id,{
+method:"DELETE",
+headers:{
+"Authorization":"Bearer "+TOKEN
+}
+});
+
+result.innerText="Workspace Deleted Successfully";
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>DraftDash - Audit Log</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#EAF4FF,#D7E9FF);
+    color:#333;
+}
+
+.navbar{
+    background:linear-gradient(135deg,#0B5ED7,#084298);
+    color:white;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+
+.navbar h2{
+    font-size:28px;
+}
+
+.back-btn{
+    background:#fff;
+    color:#0B5ED7;
+    padding:10px 22px;
+    border:none;
+    border-radius:30px;
+    cursor:pointer;
+    font-weight:bold;
+    transition:.3s;
+}
+
+.back-btn:hover{
+    background:#0B5ED7;
+    color:white;
+    border:2px solid white;
+}
+
+.container{
+    width:92%;
+    max-width:1200px;
+    margin:35px auto;
+}
+
+.page-title{
+    text-align:center;
+    color:#0B5ED7;
+    margin-bottom:30px;
+    font-size:34px;
+}
+
+.card{
+    background:white;
+    border-radius:18px;
+    padding:25px;
+    margin-bottom:25px;
+    box-shadow:0 10px 25px rgba(0,0,0,.1);
+    transition:.3s;
+}
+
+.card:hover{
+    transform:translateY(-4px);
+}
+
+.card h3{
+    color:#0B5ED7;
+    margin-bottom:20px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:18px;
+}
+
+input{
+    width:100%;
+    padding:14px;
+    border:1px solid #ccc;
+    border-radius:10px;
+    outline:none;
+    transition:.3s;
+    font-size:15px;
+}
+
+input:focus{
+    border-color:#0B5ED7;
+    box-shadow:0 0 8px rgba(11,94,215,.25);
+}
+
+button{
+    margin-top:18px;
+    padding:13px 28px;
+    border:none;
+    border-radius:50px;
+    cursor:pointer;
+    color:white;
+    font-size:15px;
+    font-weight:bold;
+    background:linear-gradient(135deg,#0B5ED7,#084298);
+    transition:.3s;
+    box-shadow:0 8px 18px rgba(11,94,215,.3);
+}
+
+button:hover{
+    transform:translateY(-3px);
+    box-shadow:0 12px 25px rgba(11,94,215,.45);
+}
+
+#resultBox{
+    background:#f8f9fc;
+    border:1px solid #ddd;
+    border-radius:10px;
+    padding:18px;
+    height:250px;
+    overflow:auto;
+    white-space:pre-wrap;
+    font-family:Consolas,monospace;
+    font-size:14px;
+}
+
+@media(max-width:768px){
+
+.navbar{
+    flex-direction:column;
+    gap:15px;
+}
+
+.page-title{
+    font-size:28px;
+}
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h2>📋 DraftDash Audit Log</h2>
+
+    <button class="back-btn"
+            onclick="window.location.href='dashboard.html'">
+
+        ⬅ Dashboard
+
+    </button>
+
+</div>
+
+<div class="container">
+
+<h1 class="page-title">Audit Log Management</h1>
+
+<!-- CREATE -->
+
+<div class="card">
+
+<h3>➕ Create Audit Log</h3>
+
+<div class="grid">
+
+<input type="number" id="id" placeholder="ID">
+
+<input type="text" id="actor" placeholder="Actor">
+
+<input type="text" id="actiontype" placeholder="Action Type">
+
+<input type="text" id="targetentity" placeholder="Target Entity">
+
+<input type="number" id="targetid" placeholder="Target ID">
+
+<input type="text" id="description" placeholder="Description">
+
+<input type="password" id="password" placeholder="Password">
+
+</div>
+
+<button onclick="createLog()">Create Log</button>
+
+</div>
+
+<!-- GET ALL -->
+
+<div class="card">
+
+<h3>📄 View All Logs</h3>
+
+<button onclick="getAll()">Fetch All Logs</button>
+
+</div>
+
+<!-- GET BY ID -->
+
+<div class="card">
+
+<h3>🔍 Search Log</h3>
+
+<div class="grid">
+
+<input type="number"
+       id="getId"
+       placeholder="Enter Log ID">
+
+</div>
+
+<button onclick="getById()">Search</button>
+
+</div>
+
+<!-- UPDATE -->
+
+<div class="card">
+
+<h3>✏ Update Audit Log</h3>
+
+<div class="grid">
+
+<input type="number" id="update_id" placeholder="ID">
+
+<input type="text" id="update_actor" placeholder="Actor">
+
+<input type="text" id="update_actiontype" placeholder="Action Type">
+
+<input type="text" id="update_targetentity" placeholder="Target Entity">
+
+<input type="number" id="update_targetid" placeholder="Target ID">
+
+<input type="text" id="update_description" placeholder="Description">
+
+<input type="password" id="update_password" placeholder="Password">
+
+</div>
+
+<button onclick="updateLog()">Update Log</button>
+
+</div>
+
+<!-- DELETE -->
+
+<div class="card">
+
+<h3>🗑 Delete Audit Log</h3>
+
+<div class="grid">
+
+<input type="number"
+       id="delete_id"
+       placeholder="Enter Log ID">
+
+</div>
+
+<button onclick="deleteLog()">Delete Log</button>
+
+</div>
+
+<!-- RESPONSE -->
+
+<div class="card">
+
+<h3>📊 Server Response</h3>
+
+<div id="resultBox">
+
+Waiting for response...
+
+</div>
+
+</div>
+
+</div>
+<script>
+const BASE_URL="https://draftdash-backend-uk9z.onrender.com/audit";
+const TOKEN=localStorage.getItem("jwt_token");
+
+const result=document.getElementById("resultBox");
+
+if(!TOKEN){
+    alert("Login Required");
+    window.location.href="login.html";
+}
+
+/* CREATE */
+async function createLog(){
+
+    const data={
+        id:Number(document.getElementById("id").value),
+        actor:document.getElementById("actor").value.trim(),
+        actiontype:document.getElementById("actiontype").value.trim(),
+        targetentity:document.getElementById("targetentity").value.trim(),
+        targetid:Number(document.getElementById("targetid").value),
+        description:document.getElementById("description").value.trim(),
+        password:document.getElementById("password").value
+    };
+
+    try{
+
+        const res=await fetch(BASE_URL+"/post",{
+
+            method:"POST",
+
+            headers:{
+                "Content-Type":"application/json",
+                "Authorization":"Bearer "+TOKEN
+            },
+
+            body:JSON.stringify(data)
+
+        });
+
+        if(!res.ok){
+
+            result.innerText=await res.text();
+            return;
+
+        }
+
+        const response=await res.json();
+
+        result.innerText=JSON.stringify(response,null,2);
+
+        alert("Audit Log Created Successfully");
+
+        getAll();
+
+    }
+
+    catch(err){
+
+        result.innerText=err;
+
+    }
+
+}
+
+/* GET ALL */
+async function getAll(){
+
+    try{
+
+        const res=await fetch(BASE_URL+"/get",{
+
+            method:"GET",
+
+            headers:{
+                "Authorization":"Bearer "+TOKEN
+            }
+
+        });
+
+        if(!res.ok){
+
+            result.innerText=await res.text();
+            return;
+
+        }
+
+        const data=await res.json();
+
+        result.innerText=JSON.stringify(data,null,2);
+
+    }
+
+    catch(err){
+
+        result.innerText=err;
+
+    }
+
+}
+
+/* GET BY ID */
+async function getById(){
+
+    const id=document.getElementById("getId").value;
+
+    try{
+
+        const res=await fetch(BASE_URL+"/get/"+id,{
+
+            method:"GET",
+
+            headers:{
+                "Authorization":"Bearer "+TOKEN
+            }
+
+        });
+
+        if(!res.ok){
+
+            result.innerText=await res.text();
+            return;
+
+        }
+
+        const data=await res.json();
+
+        result.innerText=JSON.stringify(data,null,2);
+
+    }
+
+    catch(err){
+
+        result.innerText=err;
+
+    }
+
+}
+
+/* UPDATE */
+async function updateLog(){
+
+    const id=document.getElementById("update_id").value;
+
+    const data={
+
+        id:Number(id),
+
+        actor:document.getElementById("update_actor").value.trim(),
+
+        actiontype:document.getElementById("update_actiontype").value.trim(),
+
+        targetentity:document.getElementById("update_targetentity").value.trim(),
+
+        targetid:Number(document.getElementById("update_targetid").value),
+
+        description:document.getElementById("update_description").value.trim(),
+
+        password:document.getElementById("update_password").value
+
+    };
+
+    try{
+
+        const res=await fetch(BASE_URL+"/put/"+id,{
+
+            method:"PUT",
+
+            headers:{
+                "Content-Type":"application/json",
+                "Authorization":"Bearer "+TOKEN
+            },
+
+            body:JSON.stringify(data)
+
+        });
+
+        if(!res.ok){
+
+            result.innerText=await res.text();
+            return;
+
+        }
+
+        const response=await res.json();
+
+        result.innerText=JSON.stringify(response,null,2);
+
+        alert("Audit Log Updated Successfully");
+
+        getAll();
+
+    }
+
+    catch(err){
+
+        result.innerText=err;
+
+    }
+
+}
+
+/* DELETE */
+async function deleteLog(){
+
+    const id=document.getElementById("delete_id").value;
+
+    try{
+
+        const res=await fetch(BASE_URL+"/delete/"+id,{
+
+            method:"DELETE",
+
+            headers:{
+                "Authorization":"Bearer "+TOKEN
+            }
+
+        });
+
+        if(!res.ok){
+
+            result.innerText=await res.text();
+            return;
+
+        }
+
+        result.innerText="Audit Log Deleted Successfully";
+
+        alert("Audit Log Deleted Successfully");
+
+        getAll();
+
+    }
+
+    catch(err){
+
+        result.innerText=err;
+
+    }
+
+}
+</script>
+</body>
+
+</html>

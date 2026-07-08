@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document Version Module</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#EAF4FF,#D7E9FF);
+    min-height:100vh;
+    color:#333;
+}
+
+.navbar{
+    background:linear-gradient(135deg,#0B5ED7,#084298);
+    color:white;
+    padding:18px 40px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 6px 18px rgba(0,0,0,.15);
+}
+
+.navbar h2{
+    font-size:28px;
+    font-weight:700;
+    letter-spacing:.5px;
+}
+
+.back-btn{
+    background:white;
+    color:#0B5ED7;
+    border:none;
+    padding:12px 26px;
+    border-radius:50px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.back-btn:hover{
+    background:#084298;
+    color:white;
+}
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:45px auto;
+}
+
+.page-header{
+
+    background:white;
+    border-radius:20px;
+    padding:35px;
+    margin-bottom:35px;
+    text-align:center;
+    box-shadow:0 12px 30px rgba(0,0,0,.10);
+    animation:fadeUp .6s ease;
+
+}
+
+.page-header h1{
+
+    color:#0B5ED7;
+    font-size:38px;
+    margin-bottom:12px;
+
+}
+
+.page-header p{
+
+    font-size:17px;
+    color:#666;
+    line-height:30px;
+
+}
+
+.card{
+
+    background:white;
+    border-radius:20px;
+    padding:30px;
+    margin-bottom:30px;
+    box-shadow:0 12px 28px rgba(0,0,0,.08);
+    animation:fadeUp .6s ease;
+
+}
+
+.card h3{
+
+    color:#0B5ED7;
+    margin-bottom:20px;
+    font-size:22px;
+
+}
+
+.form-grid{
+
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+
+}
+
+.input-group{
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+label{
+
+    margin-bottom:8px;
+    font-size:15px;
+    font-weight:600;
+
+}
+
+input,
+textarea,
+select{
+
+    width:100%;
+    padding:14px;
+    border:2px solid #D8E7FF;
+    border-radius:12px;
+    font-size:15px;
+    transition:.3s;
+    background:white;
+
+}
+
+input:focus,
+textarea:focus,
+select:focus{
+
+    outline:none;
+    border-color:#0B5ED7;
+    box-shadow:0 0 8px rgba(11,94,215,.25);
+
+}
+
+.action-btn{
+
+    margin-top:25px;
+    background:linear-gradient(135deg,#0B5ED7,#084298);
+    color:white;
+    border:none;
+    padding:14px 28px;
+    border-radius:50px;
+    font-size:15px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:.3s;
+
+}
+
+.action-btn:hover{
+
+    transform:translateY(-3px);
+    box-shadow:0 10px 20px rgba(11,94,215,.35);
+
+}
+
+#resultBox{
+
+    margin-top:15px;
+    background:#F8FBFF;
+    border-left:6px solid #0B5ED7;
+    border-radius:14px;
+    padding:20px;
+    min-height:220px;
+    white-space:pre-wrap;
+    overflow:auto;
+    font-size:14px;
+    line-height:24px;
+
+}
+
+#resultBox::-webkit-scrollbar{
+
+    width:8px;
+
+}
+
+#resultBox::-webkit-scrollbar-thumb{
+
+    background:#0B5ED7;
+    border-radius:20px;
+
+}
+
+#resultBox::-webkit-scrollbar-track{
+
+    background:#EEF5FF;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+    opacity:0;
+    transform:translateY(30px);
+
+}
+
+to{
+
+    opacity:1;
+    transform:translateY(0);
+
+}
+
+}
+
+@media(max-width:768px){
+
+.navbar{
+
+    flex-direction:column;
+    gap:15px;
+    text-align:center;
+    padding:20px;
+
+}
+
+.navbar h2{
+
+    font-size:22px;
+
+}
+
+.back-btn{
+
+    width:100%;
+
+}
+
+.container{
+
+    width:95%;
+
+}
+
+.page-header{
+
+    padding:25px;
+
+}
+
+.page-header h1{
+
+    font-size:30px;
+
+}
+
+.card{
+
+    padding:22px;
+
+}
+
+.form-grid{
+
+    grid-template-columns:1fr;
+
+}
+
+.action-btn{
+
+    width:100%;
+
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="navbar">
+
+    <h2>📚 Document Version Module</h2>
+
+    <button
+        class="back-btn"
+        onclick="window.location.href='dashboard.html'">
+        Back
+    </button>
+
+</div>
+
+<div class="container">
+
+    <div class="page-header">
+
+        <h1>Document Version Management</h1>
+
+        <p>Create, retrieve, update and delete document versions.</p>
+
+    </div>
+
+    <!-- CREATE -->
+
+    <div class="card">
+
+        <h3>Create Version</h3>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>ID</label>
+                <input type="number" id="id">
+            </div>
+
+            <div class="input-group">
+                <label>Title</label>
+                <input type="text" id="title">
+            </div>
+
+            <div class="input-group">
+                <label>Version Number</label>
+                <input type="number" id="versionnumber">
+            </div>
+
+            <div class="input-group">
+                <label>Content Delta</label>
+                <input type="text" id="contentdelta">
+            </div>
+
+            <div class="input-group">
+                <label>Commit Message</label>
+                <input type="text" id="commitmessage">
+            </div>
+
+            <div class="input-group">
+                <label>Author</label>
+                <input type="text" id="author">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password">
+            </div>
+
+        </div>
+
+        <button class="action-btn" onclick="createVersion()">
+            Create Version
+        </button>
+
+    </div>
+
+    <!-- GET ALL -->
+
+    <div class="card">
+
+        <h3>Get All Versions</h3>
+
+        <button class="action-btn" onclick="getAll()">
+            Fetch Versions
+        </button>
+
+    </div>
+
+    <!-- GET BY ID -->
+
+    <div class="card">
+
+        <h3>Get Version By ID</h3>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Version ID</label>
+                <input type="number" id="getId">
+            </div>
+
+        </div>
+
+        <button class="action-btn" onclick="getById()">
+            Search
+        </button>
+
+    </div>
+
+    <!-- UPDATE -->
+
+    <div class="card">
+
+        <h3>Update Version</h3>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>ID</label>
+                <input type="number" id="update_id">
+            </div>
+
+            <div class="input-group">
+                <label>Title</label>
+                <input type="text" id="update_title">
+            </div>
+
+            <div class="input-group">
+                <label>Version Number</label>
+                <input type="number" id="update_versionnumber">
+            </div>
+
+            <div class="input-group">
+                <label>Content Delta</label>
+                <input type="text" id="update_contentdelta">
+            </div>
+
+            <div class="input-group">
+                <label>Commit Message</label>
+                <input type="text" id="update_commitmessage">
+            </div>
+
+            <div class="input-group">
+                <label>Author</label>
+                <input type="text" id="update_author">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="update_password">
+            </div>
+
+        </div>
+
+        <button class="action-btn" onclick="updateVersion()">
+            Update Version
+        </button>
+
+    </div>
+
+    <!-- DELETE -->
+
+    <div class="card">
+
+        <h3>Delete Version</h3>
+
+        <div class="form-grid">
+
+            <div class="input-group">
+                <label>Version ID</label>
+                <input type="number" id="delete_id">
+            </div>
+
+        </div>
+
+        <button class="action-btn" onclick="deleteVersion()">
+            Delete Version
+        </button>
+
+    </div>
+
+    <!-- RESPONSE -->
+
+    <div class="card">
+
+        <h3>Response</h3>
+
+        <div id="resultBox">
+Waiting...
+        </div>
+
+    </div>
+
+</div>
+<script>
+
+const BASE_URL = "https://draftdash-backend-uk9z.onrender.com/version";
+const TOKEN = localStorage.getItem("jwt_token");
+
+const result = document.getElementById("resultBox");
+
+if (!TOKEN) {
+    alert("Login Required");
+    window.location.href = "login.html";
+}
+
+/* CREATE */
+async function createVersion() {
+
+    const data = {
+        id: Number(document.getElementById("id").value),
+        title: document.getElementById("title").value.trim(),
+        versionnumber: Number(document.getElementById("versionnumber").value),
+        contentdelta: document.getElementById("contentdelta").value.trim(),
+        commitmessage: document.getElementById("commitmessage").value.trim(),
+        author: document.getElementById("author").value.trim(),
+        password: document.getElementById("password").value
+    };
+
+    try {
+
+        const res = await fetch(BASE_URL + "/post", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + TOKEN
+            },
+
+            body: JSON.stringify(data)
+
+        });
+
+        if (!res.ok) {
+
+            result.innerText = await res.text();
+            return;
+
+        }
+
+        const response = await res.json();
+
+        result.innerText = JSON.stringify(response, null, 2);
+
+        alert("Document Version Created Successfully");
+
+        getAll();
+
+    }
+
+    catch (err) {
+
+        result.innerText = err;
+
+    }
+
+}
+
+/* GET ALL */
+async function getAll() {
+
+    try {
+
+        const res = await fetch(BASE_URL + "/get", {
+
+            method: "GET",
+
+            headers: {
+                "Authorization": "Bearer " + TOKEN
+            }
+
+        });
+
+        if (!res.ok) {
+
+            result.innerText = await res.text();
+            return;
+
+        }
+
+        const data = await res.json();
+
+        result.innerText = JSON.stringify(data, null, 2);
+
+    }
+
+    catch (err) {
+
+        result.innerText = err;
+
+    }
+
+}
+
+/* GET BY ID */
+async function getById() {
+
+    const id = document.getElementById("getId").value;
+
+    try {
+
+        const res = await fetch(BASE_URL + "/get/" + id, {
+
+            method: "GET",
+
+            headers: {
+                "Authorization": "Bearer " + TOKEN
+            }
+
+        });
+
+        if (!res.ok) {
+
+            result.innerText = await res.text();
+            return;
+
+        }
+
+        const data = await res.json();
+
+        result.innerText = JSON.stringify(data, null, 2);
+
+    }
+
+    catch (err) {
+
+        result.innerText = err;
+
+    }
+
+}
+
+/* UPDATE */
+async function updateVersion() {
+
+    const id = document.getElementById("update_id").value;
+
+    const data = {
+
+        id: Number(id),
+
+        title: document.getElementById("update_title").value.trim(),
+
+        versionnumber: Number(document.getElementById("update_versionnumber").value),
+
+        contentdelta: document.getElementById("update_contentdelta").value.trim(),
+
+        commitmessage: document.getElementById("update_commitmessage").value.trim(),
+
+        author: document.getElementById("update_author").value.trim(),
+
+        password: document.getElementById("update_password").value
+
+    };
+
+    try {
+
+        const res = await fetch(BASE_URL + "/put/" + id, {
+
+            method: "PUT",
+
+            headers: {
+                "Content-Type": "application/json",
+                "Authorization": "Bearer " + TOKEN
+            },
+
+            body: JSON.stringify(data)
+
+        });
+
+        if (!res.ok) {
+
+            result.innerText = await res.text();
+            return;
+
+        }
+
+        const response = await res.json();
+
+        result.innerText = JSON.stringify(response, null, 2);
+
+        alert("Document Version Updated Successfully");
+
+        getAll();
+
+    }
+
+    catch (err) {
+
+        result.innerText = err;
+
+    }
+
+}
+
+/* DELETE */
+async function deleteVersion() {
+
+    const id = document.getElementById("delete_id").value;
+
+    try {
+
+        const res = await fetch(BASE_URL + "/delete/" + id, {
+
+            method: "DELETE",
+
+            headers: {
+                "Authorization": "Bearer " + TOKEN
+            }
+
+        });
+
+        if (!res.ok) {
+
+            result.innerText = await res.text();
+            return;
+
+        }
+
+        result.innerText = "Document Version Deleted Successfully";
+
+        alert("Document Version Deleted Successfully");
+
+        getAll();
+
+    }
+
+    catch (err) {
+
+        result.innerText = err;
+
+    }
+
+}
+</script>
+
+</body>
+</html>

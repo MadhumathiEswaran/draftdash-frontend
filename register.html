@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>DraftDash - Register</title>
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body{
+            min-height:100vh;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            background:linear-gradient(135deg,#EAF4FF,#D7E9FF);
+        }
+
+        .container{
+            width:430px;
+            background:white;
+            padding:40px;
+            border-radius:18px;
+            box-shadow:0 15px 35px rgba(0,0,0,0.15);
+            animation:fadeIn .8s ease;
+        }
+
+        h1{
+            text-align:center;
+            color:#0B5ED7;
+            margin-bottom:10px;
+            font-size:32px;
+        }
+
+        .subtitle{
+            text-align:center;
+            color:#666;
+            margin-bottom:30px;
+        }
+
+        .input-group{
+            margin-bottom:20px;
+        }
+
+        label{
+            display:block;
+            margin-bottom:8px;
+            color:#333;
+            font-weight:600;
+        }
+
+        input,
+        select{
+            width:100%;
+            padding:14px;
+            border:1px solid #ccc;
+            border-radius:10px;
+            font-size:15px;
+            outline:none;
+            transition:.3s;
+        }
+
+        input:focus,
+        select:focus{
+            border-color:#0B5ED7;
+            box-shadow:0 0 8px rgba(11,94,215,.3);
+        }
+
+        button{
+            width:100%;
+            padding:14px;
+            border:none;
+            border-radius:50px;
+            background:linear-gradient(135deg,#0B5ED7,#084298);
+            color:white;
+            font-size:16px;
+            font-weight:bold;
+            cursor:pointer;
+            transition:.3s;
+            margin-top:10px;
+            box-shadow:0 8px 20px rgba(11,94,215,.3);
+        }
+
+        button:hover{
+            transform:translateY(-3px);
+            box-shadow:0 12px 25px rgba(11,94,215,.45);
+        }
+
+        button:disabled{
+            opacity:.7;
+            cursor:not-allowed;
+        }
+
+        #reg-error,
+        #reg-success{
+            text-align:center;
+            margin-top:15px;
+            font-weight:bold;
+            display:none;
+        }
+
+        #reg-error{
+            color:red;
+        }
+
+        #reg-success{
+            color:green;
+        }
+
+        .login{
+            text-align:center;
+            margin-top:25px;
+        }
+
+        .login p{
+            color:#555;
+            margin-bottom:15px;
+        }
+
+        .login button{
+            background:white;
+            color:#0B5ED7;
+            border:2px solid #0B5ED7;
+            box-shadow:none;
+        }
+
+        .login button:hover{
+            background:#0B5ED7;
+            color:white;
+        }
+
+        @keyframes fadeIn{
+
+            from{
+                opacity:0;
+                transform:translateY(30px);
+            }
+
+            to{
+                opacity:1;
+                transform:translateY(0);
+            }
+
+        }
+
+        @media(max-width:480px){
+
+            .container{
+                width:92%;
+                padding:30px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>📝 Register</h1>
+
+    <p class="subtitle">
+        Create your DraftDash account
+    </p>
+
+    <form id="register-form">
+
+        <div class="input-group">
+            <label>Full Name</label>
+
+            <input
+                type="text"
+                id="reg-name"
+                name="uname"
+                placeholder="Enter your name"
+                required>
+        </div>
+
+        <div class="input-group">
+            <label>Email Address</label>
+
+            <input
+                type="email"
+                id="reg-email"
+                name="mailid"
+                placeholder="Enter your email"
+                required>
+        </div>
+
+        <div class="input-group">
+            <label>Password</label>
+
+            <input
+                type="password"
+                id="reg-password"
+                name="password"
+                placeholder="Enter your password"
+                required>
+        </div>
+
+        <div class="input-group">
+            <label>Select Role</label>
+
+            <select id="reg-role" name="role">
+                <option value="ADMIN">ADMIN</option>
+                <option value="TRAINER" selected>TRAINER</option>
+                <option value="STUDENT">STUDENT</option>
+            </select>
+        </div>
+
+        <div id="reg-error"></div>
+
+        <div id="reg-success"></div>
+
+        <button type="submit" id="reg-btn">
+            Register
+        </button>
+
+    </form>
+
+    <div class="login">
+
+        <p>Already have an account?</p>
+
+        <button
+            type="button"
+            onclick="window.location.href='login.html'">
+
+            Login Here
+
+        </button>
+
+    </div>
+
+</div>
+
+<script>
+
+const API_BASE = "https://draftdash-backend-uk9z.onrender.com";
+
+document.getElementById("register-form").addEventListener("submit", async function(e) {
+
+    e.preventDefault();
+
+    const name = document.getElementById("reg-name").value.trim();
+    const email = document.getElementById("reg-email").value.trim();
+    const password = document.getElementById("reg-password").value;
+    const role = document.getElementById("reg-role").value;
+
+    const errDiv = document.getElementById("reg-error");
+    const sucDiv = document.getElementById("reg-success");
+    const btn = document.getElementById("reg-btn");
+
+    errDiv.style.display = "none";
+    sucDiv.style.display = "none";
+
+    if (!name || !email || !password) {
+
+        errDiv.textContent = "⚠ Please fill in all required fields.";
+        errDiv.style.display = "block";
+        return;
+
+    }
+
+    if (password.length < 6) {
+
+        errDiv.textContent = "⚠ Password must be at least 6 characters.";
+        errDiv.style.display = "block";
+        return;
+
+    }
+
+    btn.textContent = "Registering...";
+    btn.disabled = true;
+
+    try {
+
+        const res = await fetch(API_BASE + "/auth/register", {
+
+            method: "POST",
+
+            headers: {
+                "Content-Type": "application/json"
+            },
+
+            body: JSON.stringify({
+                name: name,
+                email: email,
+                password: password,
+                role: role
+            })
+
+        });
+
+        if (res.ok) {
+
+            sucDiv.textContent = "✅ Registration Successful! Redirecting to Login...";
+            sucDiv.style.display = "block";
+
+            document.getElementById("register-form").reset();
+
+            setTimeout(function () {
+
+                window.location.href = "login.html";
+
+            }, 1500);
+
+        } else {
+
+            const data = await res.json().catch(function () {
+                return {};
+            });
+
+            errDiv.textContent =
+                data.message || "❌ Registration failed. Email may already exist.";
+
+            errDiv.style.display = "block";
+
+        }
+
+    } catch (err) {
+
+        errDiv.textContent =
+            "⚠ Cannot connect to server. Please ensure the backend is running.";
+
+        errDiv.style.display = "block";
+
+    } finally {
+
+        btn.textContent = "Register";
+        btn.disabled = false;
+
+    }
+
+});
+
+</script>
+
+</body>
+
+</html>
